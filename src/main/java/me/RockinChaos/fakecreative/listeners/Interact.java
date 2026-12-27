@@ -700,13 +700,15 @@ public class Interact implements Listener {
         if (projectile instanceof Snowball) {
             return itemType.name().equals("SNOWBALL") || itemType.name().equals("SNOW_BALL");
         } else if (projectile instanceof Egg) {
-            return itemType.name().equals("EGG");
+            return itemType.name().equals("EGG") || itemType.name().equals("BLUE_EGG") || itemType.name().equals("BROWN_EGG");
         } else if (projectile instanceof EnderPearl) {
             return itemType.name().equals("ENDER_PEARL");
         } else if (projectile instanceof ThrownExpBottle) {
             return itemType.name().equals("EXPERIENCE_BOTTLE") || itemType.name().equals("EXP_BOTTLE");
         } else if (projectile instanceof ThrownPotion) {
             return itemType.name().contains("POTION");
+        } else if (projectile.getType().name().equals("WIND_CHARGE") || projectile.getType().name().equals("ICE_BALL")) {
+            return itemType.name().equals(projectile.getType().name());
         }
         return false;
     }

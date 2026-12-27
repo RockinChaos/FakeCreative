@@ -17,6 +17,7 @@
  */
 package me.RockinChaos.fakecreative.listeners;
 
+import me.RockinChaos.core.utils.ReflectionUtils;
 import me.RockinChaos.core.handlers.ItemHandler;
 import me.RockinChaos.core.handlers.PlayerHandler;
 import me.RockinChaos.core.utils.ServerUtils;
@@ -26,6 +27,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -224,7 +227,7 @@ public class Blocks implements Listener {
         final ItemStack item = ItemHandler.getEntityItem(vehicle);
         if (item.getType() != Material.AIR && canBreak(player)) {
             event.setCancelled(true);
-            final VehicleDestroyEvent destroyEvent = new VehicleDestroyEvent(vehicle, player);
+            final VehicleDestroyEvent destroyEvent = createDestroyEvent(vehicle, player);
             Bukkit.getPluginManager().callEvent(destroyEvent);
             if (!destroyEvent.isCancelled()) {
                 if (Creative.get(player).getStats().blockDrops()) {
@@ -276,6 +279,15 @@ public class Blocks implements Listener {
             this.action = action;
             this.block = block;
             this.lastSwingTime = null;
+        }
+    }
+
+    private VehicleDestroyEvent createDestroyEvent(final Vehicle vehicle, final Player player) {
+        try {
+            return (VehicleDestroyEvent) ReflectionUtils.getConstructor(VehicleDestroyEvent.class, Vehicle.class, Entity.class).invoke(vehicle, player);
+        } catch (IllegalStateException e) {
+            final DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK).withCausingEntity(player).withDirectEntity(player).build();
+            return (VehicleDestroyEvent) ReflectionUtils.getConstructor(VehicleDestroyEvent.class, Vehicle.class, DamageSource.class, Entity.class).invoke(vehicle, source, player);
         }
     }
 }

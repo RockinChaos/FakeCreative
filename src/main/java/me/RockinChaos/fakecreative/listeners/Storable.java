@@ -24,8 +24,7 @@ public class Storable implements Listener {
         final String invType = CompatUtils.getInventoryType(event.getView()).toString();
         if (invType != null) {
             if (event.getRawSlot() >= event.getInventory().getSize() && event.getAction().equals(InventoryAction.MOVE_TO_OTHER_INVENTORY) || event.getRawSlot() < event.getInventory().getSize()) {
-                if ((invType.contains("CHEST") || invType.contains("BARREL") || invType.contains("BREWING") || invType.contains("FURNACE") || invType.contains("GRINDSTONE") || invType.contains("SHULKER_BOX")
-                        || invType.contains("HOPPER") || invType.contains("ANVIL") || invType.contains("WORKBENCH") || invType.contains("DISPENSER") || invType.contains("DROPPER")) && Creative.isCreativeMode(player, true) && !Creative.get(player).getStats().itemStore()) {
+                if (isStorage(invType) && Creative.isCreativeMode(player, true) && !Creative.get(player).getStats().itemStore()) {
                     event.setCancelled(true);
                     PlayerHandler.updateInventory(player, 1L);
                 } else if ((invType.contains("ENCHANTING") || invType.contains("ANVIL") || invType.contains("GRINDSTONE")) && Creative.isCreativeMode(player, true) && !Creative.get(player).getStats().itemStore()) {
@@ -49,8 +48,7 @@ public class Storable implements Listener {
         for (int i : event.getRawSlots()) {
             if (i < inventorySize) {
                 if (invType != null) {
-                    if ((invType.contains("CHEST") || invType.contains("BARREL") || invType.contains("BREWING") || invType.contains("FURNACE") || invType.contains("GRINDSTONE") || invType.contains("SHULKER_BOX")
-                            || invType.contains("HOPPER") || invType.contains("ANVIL") || invType.contains("WORKBENCH") || invType.contains("DISPENSER") || invType.contains("DROPPER")) && Creative.isCreativeMode(player, true) && !Creative.get(player).getStats().itemStore()) {
+                    if (isStorage(invType) && Creative.isCreativeMode(player, true) && !Creative.get(player).getStats().itemStore()) {
                         event.setCancelled(true);
                         PlayerHandler.updateInventory(player, 1L);
                         break;
@@ -94,5 +92,11 @@ public class Storable implements Listener {
                 PlayerHandler.updateInventory(player, 1L);
             }
         }
+    }
+
+    private boolean isStorage(final String invType) {
+        return invType.contains("CHEST") || invType.contains("BARREL") || invType.contains("BREWING") || invType.contains("FURNACE") || invType.contains("GRINDSTONE") || invType.contains("SHULKER_BOX")
+                || invType.contains("HOPPER") || invType.contains("ANVIL") || invType.contains("WORKBENCH") || invType.contains("DISPENSER") || invType.contains("DROPPER")
+                || invType.equals("SMOKER") || invType.equals("CRAFTER") || invType.equals("JUKEBOX");
     }
 }
