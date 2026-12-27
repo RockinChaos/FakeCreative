@@ -1,7 +1,7 @@
 main: me.RockinChaos.fakecreative.FakeCreative
 version: ${project.version}-b${build.version}
 name: FakeCreative
-author: RockinChaos
+authors: [ RockinChaos, FemBoysAreCut3 ]
 load: POSTWORLD
 api-version: 1.13
 nms-version: ${spigot.version}
